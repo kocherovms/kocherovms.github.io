@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1120" width="100%" height="auto" role="img"
+     aria-label="Схема predictive coding между двумя зонами коры: вниз идёт предсказание-латент, вверх — ошибка; зона варится в собственном соку">
+  <defs>
+    <marker id="mErr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d9822b"/>
+    </marker>
+    <marker id="mPred" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2b7de9"/>
+    </marker>
+    <marker id="mLoop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7a5af8"/>
+    </marker>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="3" fill="#8a97a8" opacity="0.45"/>
+    </pattern>
+  </defs>
+
+  <!-- ЗОНА ВЫШЕ -->
+  <rect x="24" y="36" width="852" height="176" rx="16" fill="#f4f7fa" stroke="#c7d2de" stroke-width="2"/>
+  <text x="48" y="76" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif"
+        font-size="26" font-weight="700" fill="#1c2733">ЗОНА ВЫШЕ</text>
+  <text x="48" y="102" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif"
+        font-size="18" fill="#5b6b7c">простыня колонок; каждая — локальная PC-единица</text>
+  <text x="48" y="126" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif"
+        font-size="18" font-style="italic" fill="#7a5af8">большую часть времени варится в собственном соку — развёртка во времени</text>
+  <rect x="60" y="138" width="620" height="42" fill="url(#dots)"/>
+  <path d="M 800 137 A 26 26 0 1 1 782 181" fill="none" stroke="#7a5af8" stroke-width="2.6" marker-end="url(#mLoop)"/>
+
+  <!-- ЗОНА НИЖЕ -->
+  <rect x="24" y="800" width="852" height="176" rx="16" fill="#f4f7fa" stroke="#c7d2de" stroke-width="2"/>
+  <text x="48" y="840" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif"
+        font-size="26" font-weight="700" fill="#1c2733">ЗОНА НИЖЕ</text>
+  <text x="48" y="866" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif"
+        font-size="18" fill="#5b6b7c">своё состояние (высокоразмерное); вход лишь сдвигает его (prior)</text>
+  <text x="48" y="890" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif"
+        font-size="18" font-style="italic" fill="#7a5af8">большую часть времени варится в собственном соку — развёртка во времени</text>
+  <rect x="60" y="902" width="620" height="42" fill="url(#dots)"/>
+  <path d="M 800 901 A 26 26 0 1 1 782 945" fill="none" stroke="#7a5af8" stroke-width="2.6" marker-end="url(#mLoop)"/>
+
+  <!-- TOP-DOWN: предсказание (латент) — много тонких линий, веер -->
+  <g stroke="#2b7de9" fill="none" opacity="0.8">
+    <path d="M520,212 L500,800" stroke-width="1.6" marker-end="url(#mPred)"/>
+    <path d="M545,212 L536,800" stroke-width="1.6" marker-end="url(#mPred)"/>
+    <path d="M570,212 L572,800" stroke-width="1.6" marker-end="url(#mPred)"/>
+    <path d="M595,212 L608,800" stroke-width="1.6" marker-end="url(#mPred)"/>
+    <path d="M620,212 L644,800" stroke-width="1.6" marker-end="url(#mPred)"/>
+    <path d="M645,212 L680,800" stroke-width="1.6" marker-end="url(#mPred)"/>
+    <path d="M670,212 L716,800" stroke-width="1.6" marker-end="url(#mPred)"/>
+    <path d="M695,212 L752,800" stroke-width="1.6" marker-end="url(#mPred)"/>
+    <path d="M720,212 L788,800" stroke-width="1.6" marker-end="url(#mPred)"/>
+    <path d="M745,212 L824,800" stroke-width="1.6" marker-end="url(#mPred)"/>
+    <path d="M770,212 L860,800" stroke-width="1.6" marker-end="url(#mPred)"/>
+  </g>
+
+  <!-- BOTTOM-UP: ошибка (дельта) — мало толстых -->
+  <g stroke="#d9822b" fill="none">
+    <path d="M150,800 L170,212" stroke-width="5" marker-end="url(#mErr)"/>
+    <path d="M200,800 L215,212" stroke-width="5" marker-end="url(#mErr)"/>
+    <path d="M250,800 L260,212" stroke-width="5" marker-end="url(#mErr)"/>
+    <path d="M300,800 L305,212" stroke-width="5" marker-end="url(#mErr)"/>
+  </g>
+
+  <!-- подписи-пилюли -->
+  <rect x="120" y="470" width="220" height="44" rx="22" fill="#ffffff" stroke="#d9822b" stroke-width="1.6"/>
+  <text x="230" y="499" text-anchor="middle"
+        font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif"
+        font-size="21" font-weight="600" fill="#1c2733">ошибка (дельта)</text>
+
+  <rect x="545" y="470" width="280" height="44" rx="22" fill="#ffffff" stroke="#2b7de9" stroke-width="1.6"/>
+  <text x="685" y="499" text-anchor="middle"
+        font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif"
+        font-size="21" font-weight="600" fill="#1c2733">предсказание (латент)</text>
+
+  <!-- легенда -->
+  <line x1="40" y1="1010" x2="96" y2="1010" stroke="#d9822b" stroke-width="5" marker-end="url(#mErr)"/>
+  <text x="110" y="1017" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif"
+        font-size="19" fill="#1c2733">bottom-up: ошибка — мало аксонов, но сильные синапсы (driver)</text>
+
+  <line x1="40" y1="1045" x2="96" y2="1045" stroke="#2b7de9" stroke-width="1.6" marker-end="url(#mPred)"/>
+  <text x="110" y="1052" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif"
+        font-size="19" fill="#1c2733">top-down: предсказание = причина — много аксонов, слабо и широко (modulator)</text>
+
+  <path d="M 44 1083 A 9 9 0 1 1 36 1090" fill="none" stroke="#7a5af8" stroke-width="2.2" marker-end="url(#mLoop)"/>
+  <text x="110" y="1090" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif"
+        font-size="19" fill="#1c2733">собственный сок: самовозбуждение от прошлого состояния (t → t+1)</text>
+
+  <text x="40" y="1115" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif"
+        font-size="17" fill="#5b6b7c">порт узкий (аксонов ≪ колонок): по проводу идёт латент, а не копия состояния; развёртка — на месте, синапсами</text>
+</svg>
